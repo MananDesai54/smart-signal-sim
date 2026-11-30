@@ -260,6 +260,50 @@ export function drawJunction(ctx, sim, size, opts = {}) {
     ctx.fillText(opts.lockedLabel ?? "LOCKED", 0, -H + 3);
   }
 
+  // road ahead full (the jammed exit), drawn on that road's outgoing side
+  const jam = sim.cfg.downstreamJam;
+  if (jam && state.exits[jam.side] >= jam.cap) {
+    const [x, y] = local(jam.side, 1.5 * LW, H + 14);
+    ctx.save();
+    ctx.font = "bold 2.3px system-ui";
+    const text = "ROAD AHEAD FULL";
+    const w = ctx.measureText(text).width + 2.4;
+    ctx.fillStyle = COLORS.red;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - 1.9, w, 3.8, 1.9);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.1);
+    ctx.restore();
+  }
+
+  // optional: camera count badges per road (what the smart signal "sees")
+  if (opts.countBadges) {
+    const counts = {};
+    for (const m of Object.values(J.moves)) counts[m.side] = (counts[m.side] ?? 0) + state.queues[m.id].length;
+    for (const [side, n] of Object.entries(counts)) {
+      const [x, y] = local(side, -1.5 * LW, H + 11);
+      ctx.save();
+      ctx.font = "bold 2.6px system-ui";
+      const text = `CAM · ${n}`;
+      const w = ctx.measureText(text).width + 2.6;
+      ctx.fillStyle = "rgba(13,17,23,0.85)";
+      ctx.strokeStyle = COLORS.green;
+      ctx.lineWidth = 0.35;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - 2.1, w, 4.2, 1);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = COLORS.green;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x, y + 0.1);
+      ctx.restore();
+    }
+  }
+
   // labels: road name + how long the front vehicle has waited at red
   const waits = sim.headWaits();
   const approachSides = {};
