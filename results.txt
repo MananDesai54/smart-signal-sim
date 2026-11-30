@@ -1,0 +1,23 @@
+Koramangala Water Tank, weekday 8-11 plan, 10 seeds x 2 h each
+
+Rush, nobody jumps  (~6017 vehicles/h)
+  fixed avg wait   69 s (67-71)  p95  160 s  max  311 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 127
+  smart avg wait   67 s (65-70)  p95  155 s  max  290 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 122
+Rush, 15% jumpers  (~6017 vehicles/h)
+  fixed avg wait   85 s (77-98)  p95  205 s  max  417 s  jumps/h  36  stuck/h 14.9  box-blocks/h  0.0  locked  2.9 min/h  still waiting 155
+  smart avg wait   77 s (71-83)  p95  179 s  max  333 s  jumps/h  34  stuck/h 14.1  box-blocks/h  0.0  locked  2.8 min/h  still waiting 142
+Normal, nobody jumps  (~3539 vehicles/h)
+  fixed avg wait   51 s (50-53)  p95  141 s  max  178 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 49
+  smart avg wait   40 s (38-41)  p95  114 s  max  160 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 33
+Normal, 15% jumpers  (~3539 vehicles/h)
+  fixed avg wait   51 s (50-53)  p95  140 s  max  222 s  jumps/h  36  stuck/h  8.1  box-blocks/h  0.0  locked  1.6 min/h  still waiting 49
+  smart avg wait   41 s (40-43)  p95  117 s  max  177 s  jumps/h  39  stuck/h 10.2  box-blocks/h  0.0  locked  2.0 min/h  still waiting 34
+Quiet, nobody jumps  (~1416 vehicles/h)
+  fixed avg wait   46 s (45-48)  p95  140 s  max  169 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 17
+  smart avg wait   17 s (16-18)  p95   48 s  max   81 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 6
+Normal, road ahead (north) jammed  (~3539 vehicles/h)
+  fixed avg wait   51 s (50-53)  p95  141 s  max  180 s  jumps/h   0  stuck/h  0.0  box-blocks/h  2.0  locked  0.2 min/h  still waiting 49
+  smart avg wait   40 s (38-41)  p95  114 s  max  160 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 33
+Empty road (only road D)  (~505 vehicles/h)
+  fixed avg wait   62 s (59-65)  p95  143 s  max  155 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 3
+  smart avg wait    3 s (3-3)  p95   10 s  max   19 s  jumps/h   0  stuck/h  0.0  box-blocks/h  0.0  locked  0.0 min/h  still waiting 1

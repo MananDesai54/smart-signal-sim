@@ -1,0 +1,594 @@
+{
+  "source": "Bengaluru Traffic Police signal timing sheets, Adugodi traffic police station (PDF pages shared by the owner on 2026-11-29). Date of the sheets and licence not yet known.",
+  "notes": "Transcribed by hand from the sheets. L = left turn, S = straight, R = right turn (India drives on the left, so left is the short turn). Phase times are seconds; [weekday, sunday]; null sunday = same as weekday or not given. 'from' says which side of the drawing the road enters (north = top of the drawing).",
+  "junctions": [
+    {
+      "id": "water-tank",
+      "name": "Koramangala Water Tank",
+      "roads": "Sarjapura Rd x Koramangala 100 Ft Inner Ring Rd",
+      "control": "FIXED",
+      "approaches": {
+        "A": {
+          "name": "St. Johns",
+          "from": "south"
+        },
+        "B": {
+          "name": "Krupanidhi",
+          "from": "north"
+        },
+        "C": {
+          "name": "Madiwala",
+          "from": "east"
+        },
+        "D": {
+          "name": "BDA Junction",
+          "from": "west"
+        }
+      },
+      "phases": [
+        {
+          "moves": {
+            "A": "RLS",
+            "C": "L"
+          }
+        },
+        {
+          "moves": {
+            "A": "LS",
+            "B": "LS"
+          }
+        },
+        {
+          "pedestrian": true
+        },
+        {
+          "moves": {
+            "B": "L",
+            "C": "RLS"
+          }
+        },
+        {
+          "moves": {
+            "A": "L",
+            "D": "RLS"
+          }
+        }
+      ],
+      "plans": [
+        {
+          "from": "07:00",
+          "to": "08:00",
+          "weekday": [
+            25,
+            30,
+            10,
+            30,
+            35
+          ],
+          "sunday": null,
+          "cycle": [
+            130,
+            null
+          ]
+        },
+        {
+          "from": "08:00",
+          "to": "11:00",
+          "weekday": [
+            45,
+            45,
+            10,
+            45,
+            60
+          ],
+          "sunday": [
+            30,
+            30,
+            10,
+            30,
+            40
+          ],
+          "cycle": [
+            205,
+            140
+          ]
+        },
+        {
+          "from": "11:00",
+          "to": "16:00",
+          "weekday": [
+            35,
+            35,
+            10,
+            35,
+            45
+          ],
+          "sunday": [
+            30,
+            35,
+            10,
+            30,
+            40
+          ],
+          "cycle": [
+            170,
+            145
+          ],
+          "note": "As printed on the sheet: weekday phases 35+35+10+35+45 add to 160 s, but the printed cycle is 170 s. Kept as printed; the simulator uses the phase times (160 s)."
+        },
+        {
+          "from": "16:00",
+          "to": "21:30",
+          "weekday": [
+            50,
+            35,
+            10,
+            40,
+            55
+          ],
+          "sunday": [
+            40,
+            35,
+            10,
+            30,
+            40
+          ],
+          "cycle": [
+            190,
+            155
+          ]
+        },
+        {
+          "from": "21:30",
+          "to": "23:00",
+          "weekday": [
+            35,
+            30,
+            10,
+            40,
+            35
+          ],
+          "sunday": [
+            25,
+            30,
+            7,
+            30,
+            30
+          ],
+          "cycle": [
+            150,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adugodi",
+      "name": "Adugodi Junction",
+      "roads": "Hosur Laskar Rd x New Mico Rd",
+      "control": "VAC (vehicle actuated; times are likely maximums)",
+      "approaches": {
+        "A": {
+          "name": "UCO Bank",
+          "from": "west"
+        },
+        "B": {
+          "name": "Koramangala Village",
+          "from": "south"
+        },
+        "C": {
+          "name": "Mico Bande",
+          "from": "north"
+        },
+        "D": {
+          "name": "Anepalya",
+          "from": "east"
+        }
+      },
+      "phases": [
+        {
+          "moves": {
+            "A": "LS",
+            "D": "LS"
+          }
+        },
+        {
+          "moves": {
+            "B": "RLS",
+            "D": "L"
+          }
+        },
+        {
+          "moves": {
+            "A": "L",
+            "C": "RLS"
+          }
+        },
+        {
+          "pedestrian": true
+        }
+      ],
+      "plans": [
+        {
+          "from": "07:00",
+          "to": "08:00",
+          "weekday": [
+            40,
+            20,
+            30,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            100,
+            null
+          ]
+        },
+        {
+          "from": "08:00",
+          "to": "11:00",
+          "weekday": [
+            90,
+            35,
+            55,
+            10
+          ],
+          "sunday": [
+            70,
+            25,
+            40,
+            10
+          ],
+          "cycle": [
+            190,
+            145
+          ]
+        },
+        {
+          "from": "11:00",
+          "to": "16:30",
+          "weekday": [
+            65,
+            25,
+            35,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            135,
+            null
+          ]
+        },
+        {
+          "from": "16:30",
+          "to": "21:00",
+          "weekday": [
+            90,
+            35,
+            55,
+            10
+          ],
+          "sunday": [
+            70,
+            25,
+            40,
+            10
+          ],
+          "cycle": [
+            190,
+            145
+          ]
+        },
+        {
+          "from": "21:00",
+          "to": "23:00",
+          "weekday": [
+            40,
+            20,
+            30,
+            8
+          ],
+          "sunday": null,
+          "cycle": [
+            98,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aishwarya",
+      "name": "Aishwarya Junction (7th Main, 1st Block Koramangala)",
+      "roads": "Sarjapura Rd x Koramangala 80 Ft Rd",
+      "control": "FIXED",
+      "approaches": {
+        "A": {
+          "name": "Jakkasandra",
+          "from": "west"
+        },
+        "B": {
+          "name": "Krupanidhi",
+          "from": "east"
+        },
+        "C": {
+          "name": "Koramangala Wipro",
+          "from": "south"
+        },
+        "D": {
+          "name": "Venkatapura",
+          "from": "north"
+        }
+      },
+      "phases": [
+        {
+          "moves": {
+            "A": "RLS",
+            "C": "L"
+          }
+        },
+        {
+          "moves": {
+            "B": "RLS"
+          }
+        },
+        {
+          "moves": {
+            "B": "L",
+            "C": "RLS"
+          }
+        },
+        {
+          "moves": {
+            "D": "RLS"
+          }
+        },
+        {
+          "pedestrian": true
+        }
+      ],
+      "plans": [
+        {
+          "from": "07:00",
+          "to": "08:00",
+          "weekday": [
+            30,
+            40,
+            25,
+            15,
+            10
+          ],
+          "sunday": [
+            20,
+            30,
+            20,
+            10,
+            8
+          ],
+          "cycle": [
+            120,
+            88
+          ]
+        },
+        {
+          "from": "08:00",
+          "to": "11:00",
+          "weekday": [
+            60,
+            35,
+            35,
+            35,
+            10
+          ],
+          "sunday": [
+            40,
+            25,
+            25,
+            20,
+            8
+          ],
+          "cycle": [
+            175,
+            118
+          ]
+        },
+        {
+          "from": "11:00",
+          "to": "16:30",
+          "weekday": [
+            75,
+            25,
+            25,
+            20,
+            10
+          ],
+          "sunday": [
+            50,
+            20,
+            20,
+            10,
+            8
+          ],
+          "cycle": [
+            155,
+            108
+          ]
+        },
+        {
+          "from": "16:30",
+          "to": "21:00",
+          "weekday": [
+            60,
+            35,
+            35,
+            35,
+            10
+          ],
+          "sunday": [
+            50,
+            25,
+            25,
+            15,
+            8
+          ],
+          "cycle": [
+            175,
+            123
+          ]
+        },
+        {
+          "from": "21:00",
+          "to": "23:00",
+          "weekday": [
+            30,
+            40,
+            25,
+            15,
+            10
+          ],
+          "sunday": [
+            20,
+            20,
+            15,
+            10,
+            6
+          ],
+          "cycle": [
+            120,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bda",
+      "name": "BDA Junction",
+      "roads": "Koramangala 100 Ft Inner Ring Rd x 7th Main",
+      "control": "FIXED",
+      "approaches": {
+        "A": {
+          "name": "Koramangala Water Tank",
+          "from": "west"
+        },
+        "B": {
+          "name": "Koramangala Canara Bank",
+          "from": "east"
+        },
+        "C": {
+          "name": "Wipro Junction",
+          "from": "south"
+        }
+      },
+      "phases": [
+        {
+          "moves": {
+            "A": "RS",
+            "C": "L"
+          }
+        },
+        {
+          "moves": {
+            "A": "S",
+            "B": "LS"
+          }
+        },
+        {
+          "moves": {
+            "B": "L",
+            "C": "RL"
+          }
+        },
+        {
+          "pedestrian": true
+        }
+      ],
+      "plans": [
+        {
+          "from": "07:00",
+          "to": "08:00",
+          "weekday": [
+            20,
+            35,
+            20,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            85,
+            null
+          ]
+        },
+        {
+          "from": "08:00",
+          "to": "11:00",
+          "weekday": [
+            20,
+            60,
+            35,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            125,
+            null
+          ]
+        },
+        {
+          "from": "11:00",
+          "to": "16:00",
+          "weekday": [
+            20,
+            40,
+            25,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            95,
+            null
+          ]
+        },
+        {
+          "from": "16:00",
+          "to": "21:00",
+          "weekday": [
+            20,
+            65,
+            35,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            130,
+            null
+          ]
+        },
+        {
+          "from": "21:00",
+          "to": "23:00",
+          "weekday": [
+            20,
+            35,
+            15,
+            10
+          ],
+          "sunday": null,
+          "cycle": [
+            80,
+            null
+          ]
+        }
+      ],
+      "sunday_all_day": {
+        "from": "08:00",
+        "to": "22:00",
+        "phases": [
+          20,
+          35,
+          20,
+          10
+        ],
+        "cycle": 85
+      }
+    }
+  ]
+}

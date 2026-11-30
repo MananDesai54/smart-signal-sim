@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Signal Simulator</title>
+    <meta name="description" content="Fixed police timer vs a smart signal on the same traffic, at a real Bengaluru junction. Simplified model built from public data." />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Smart Signal Simulator</h1>
+      <p class="sub">Koramangala Water Tank junction, Bengaluru. Same traffic, two signals: the police fixed timer, and a smart signal that sees the traffic.</p>
+    </header>
+
+    <section class="controls" id="controls">
+      <div class="presets">
+        <span class="label">Try:</span>
+        <button data-preset="emptyRoad">Empty road</button>
+        <button data-preset="jumpers">Signal jumpers</button>
+        <button data-preset="jammed">Road ahead jammed</button>
+      </div>
+      <label>Police timing
+        <select id="slot"></select>
+      </label>
+      <label>Day
+        <select id="day"><option value="weekday">Weekday</option><option value="sunday">Sunday</option></select>
+      </label>
+      <label>Traffic
+        <select id="level"></select>
+      </label>
+      <label>Signal jumpers <output id="jumpOut">0%</output>
+        <input id="jump" type="range" min="0" max="30" step="1" value="0" />
+      </label>
+      <label>Speed
+        <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option><option value="30">30×</option></select>
+      </label>
+      <button id="restart" class="primary">Restart</button>
+    </section>
+
+    <main class="panels">
+      <section class="panel" id="panel-fixed">
+        <h2><span class="dot red"></span>Fixed timer <small>police plan, never changes</small></h2>
+        <div class="canvas-wrap"><canvas id="cv-fixed"></canvas></div>
+        <div class="phase" id="phase-fixed"></div>
+        <dl class="stats" id="stats-fixed"></dl>
+      </section>
+      <section class="panel" id="panel-smart">
+        <h2><span class="dot green"></span>Smart signal <small>sees the traffic</small>
+          <button id="unplug" class="ghost" title="Simulate the AI box failing: the microcontroller falls back to the fixed timer">Unplug AI</button>
+        </h2>
+        <div class="canvas-wrap"><canvas id="cv-smart"></canvas></div>
+        <div class="phase" id="phase-smart"></div>
+        <dl class="stats" id="stats-smart"></dl>
+      </section>
+    </main>
+
+    <section class="legend">
+      <span><i style="background: var(--motorbike)"></i>Bike</span>
+      <span><i style="background: var(--car)"></i>Car</span>
+      <span><i style="background: var(--bus)"></i>Bus</span>
+      <span><i style="background: var(--truck)"></i>Truck</span>
+      <span><i style="background: var(--red)"></i>Jumped red / stuck</span>
+      <span class="mono">1:12</span><span>= how long the front vehicle has waited at red</span>
+    </section>
+
+    <section class="honest">
+      <h3>What is real and what is assumed</h3>
+      <ul>
+        <li><b>Real:</b> phases and time-of-day timings from the Bengaluru Traffic Police timing sheet for this junction (Adugodi traffic police station). The sheet is undated, so this may not be how the junction runs today; Bengaluru has since moved many junctions to adaptive signals.</li>
+        <li><b>Real:</b> vehicle mix and the morning traffic level, from Pune Traffic Police CCTV counts (9:00 to 12:00, 11 to 18 January 2023, CC BY 4.0).</li>
+        <li><b>Assumed:</b> how much traffic each road gets (in proportion to the green time police gave it), quiet and normal traffic levels, lane capacity, driver patience and how often people jump the signal.</li>
+        <li><b>Simplified:</b> one lane per turn, no pedestrians on screen, no autos as a separate type. The smart signal here uses simple rules on vehicle counts; in a real one, cameras with AI do the counting.</li>
+      </ul>
+      <p>Code, data and sources: <a id="repo-link" href="#">GitHub</a> · <a href="SOURCES.md">SOURCES.md</a></p>
+    </section>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

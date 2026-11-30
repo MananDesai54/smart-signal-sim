@@ -1,0 +1,82 @@
+:root {
+  --bg: #0d1117;
+  --panel: #151b23;
+  --line: #2a313b;
+  --text: #e6edf3;
+  --dim: #8b949e;
+  --green: #3ddc84;
+  --red: #ff4d5e;
+  --amber: #ffb020;
+  --motorbike: #ffd166;
+  --car: #6cb8ff;
+  --bus: #ff9b6a;
+  --truck: #c3a6ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 16px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+header h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
+.sub { margin: 0 0 14px; color: var(--dim); }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+}
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--dim); }
+.controls select, .controls input[type="range"] { min-width: 120px; }
+select, button {
+  background: #0f141a; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 10px; font: inherit; font-size: 0.9rem;
+}
+button { cursor: pointer; }
+button:hover { border-color: #3d4652; }
+button.primary { background: #1f6feb; border-color: #1f6feb; }
+button.active { border-color: var(--green); color: var(--green); }
+button.ghost { font-size: 0.75rem; padding: 3px 8px; margin-left: auto; }
+button.ghost.off { border-color: var(--red); color: var(--red); }
+.presets { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+.presets .label { color: var(--dim); font-size: 0.85rem; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+.panel h2 { display: flex; align-items: center; gap: 8px; margin: 2px 4px 8px; font-size: 1.05rem; }
+.panel h2 small { color: var(--dim); font-weight: 400; font-size: 0.8rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.red { background: var(--red); } .dot.green { background: var(--green); }
+.canvas-wrap { position: relative; width: 100%; aspect-ratio: 1; }
+canvas { width: 100%; height: 100%; display: block; border-radius: 8px; }
+.phase { display: flex; gap: 4px; margin: 8px 0 6px; }
+.phase span {
+  flex: 1; text-align: center; font-size: 0.72rem; padding: 4px 2px; border-radius: 6px;
+  background: #0f141a; color: var(--dim); border: 1px solid var(--line); white-space: nowrap; overflow: hidden;
+}
+.phase span.on { color: #0d1117; background: var(--green); border-color: var(--green); font-weight: 600; }
+.phase span.skip { opacity: 0.45; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
+.stats div { background: #0f141a; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.stats dt { font-size: 0.7rem; color: var(--dim); }
+.stats dd { margin: 0; font: 600 1.05rem/1.2 ui-monospace, Menlo, monospace; white-space: nowrap; }
+.stats dd.big { color: var(--green); }
+#panel-fixed .stats dd.big { color: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 4px; color: var(--dim); font-size: 0.85rem; align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 8px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.mono { font-family: ui-monospace, Menlo, monospace; color: var(--text); }
+.honest { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 10px; color: var(--dim); font-size: 0.88rem; }
+.honest h3 { color: var(--text); font-size: 1rem; }
+.honest b { color: var(--text); }
+.honest a { color: #58a6ff; }
+@media (max-width: 760px) {
+  .panels { grid-template-columns: 1fr; }
+  .controls select { min-width: 0; }
+}
+/* recording mode: ?clean=1 hides everything but the junctions */
+body.clean header, body.clean .controls, body.clean .legend, body.clean .honest { display: none; }
+body.clean { padding: 8px; }
+.panel[hidden] { display: none; }
+body.clean .panels:has(.panel[hidden]) { grid-template-columns: 1fr; }
