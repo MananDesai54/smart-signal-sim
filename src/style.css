@@ -80,3 +80,43 @@ body.clean header, body.clean .controls, body.clean .legend, body.clean .honest 
 body.clean { padding: 8px; }
 .panel[hidden] { display: none; }
 body.clean .panels:has(.panel[hidden]) { grid-template-columns: 1fr; }
+
+/* ---- UX pass ---- */
+.scoreboard {
+  display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 12px;
+}
+.score, .clock {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.score .k, .clock .k { font-size: 0.75rem; color: var(--dim); display: block; }
+.score .v { font: 700 1.7rem/1.1 ui-monospace, Menlo, monospace; }
+.score.fixed .v { color: var(--red); }
+.score.smart .v { color: var(--green); }
+.score.saving .v { color: var(--text); }
+.clock { flex-direction: row; align-items: center; gap: 10px; }
+.clock .mono { font-size: 1.05rem; }
+button.icon { width: 40px; height: 40px; border-radius: 50%; padding: 0; font-size: 0.9rem; }
+.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.presets .label { display: none; }
+button.preset {
+  text-align: left; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px;
+  background: var(--panel); border-radius: 12px;
+}
+button.preset b { font-size: 0.95rem; }
+button.preset span { color: var(--dim); font-size: 0.8rem; }
+button.preset.active { border-color: var(--green); }
+button.preset.active b { color: var(--green); }
+.settings { margin-bottom: 4px; }
+.settings > summary { cursor: pointer; color: var(--dim); font-size: 0.85rem; margin: 0 4px 8px; }
+.pill { font-size: 0.72rem; padding: 2px 6px; border-radius: 6px; background: var(--green); color: #0d1117; font-weight: 600; }
+@media (max-width: 760px) {
+  .scoreboard { grid-template-columns: 1fr 1fr; }
+  .score .v { font-size: 1.3rem; }
+  .presets { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  button.preset { padding: 8px; align-items: center; text-align: center; }
+  button.preset span { display: none; }
+  button.preset b { font-size: 0.8rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+body.clean .scoreboard, body.clean .presets, body.clean .settings { display: none; }

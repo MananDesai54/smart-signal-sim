@@ -27,6 +27,8 @@ $("slot").value = "1";
 $("level").value = "normal";
 
 let current = { scale: {}, jam: null };
+let paused = false;
+if (window.matchMedia("(max-width: 760px)").matches) $("settings").open = false;
 let sims = null;
 let acc = 0;
 
@@ -79,6 +81,11 @@ $("jump").addEventListener("input", () => {
 });
 $("jump").addEventListener("change", start);
 $("restart").addEventListener("click", start);
+$("play").addEventListener("click", () => {
+  paused = !paused;
+  $("play").textContent = paused ? "▶" : "❚❚";
+  $("play").setAttribute("aria-label", paused ? "Play" : "Pause");
+});
 $("unplug").addEventListener("click", () => {
   const st = sims.smart.state;
   st.aiOn = !st.aiOn;
@@ -120,7 +127,11 @@ function phaseStrip(el, sim) {
     }
     return `<span class="${on ? "on" : ""}">${label} · ${extra}</span>`;
   });
-  el.innerHTML = parts.join("");
+  const html = parts.join("");
+  if (el.__html !== html) {
+    el.innerHTML = html;
+    el.__html = html;
+  }
 }
 
 function stats(el, sim) {
@@ -130,11 +141,32 @@ function stats(el, sim) {
     ["Longest wait", fmt(m.maxWait), ""],
     ["Time lost at red, other road empty", fmt(sim.state.m.emptyRedTime), ""],
     ["Jumped red", `${m.jumps}`, ""],
+    ["Fined: FASTag / camera", `${m.finesFastag} / ${m.finesCamera}`, ""],
     ["Junction locked", fmt(m.blockedMinutes * 60), ""],
-    ["Vehicles through", `${m.served}`, ""],
   ]
     .map(([k, v, c]) => `<div><dt>${k}</dt><dd class="${c}">${v}</dd></div>`)
     .join("");
+}
+
+function clockText(sec) {
+  const h = Math.floor(sec / 3600),
+    m = Math.floor((sec % 3600) / 60),
+    s = Math.floor(sec % 60);
+  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function scoreboard() {
+  const f = sims.fixed.metrics(),
+    s = sims.smart.metrics();
+  $("clock").textContent = clockText(sims.fixed.state.t);
+  if (f.served < 5 || s.served < 5) {
+    for (const id of ["score-fixed", "score-smart", "score-saving"]) $(id).textContent = "…";
+    return;
+  }
+  $("score-fixed").textContent = fmt(f.avgWait);
+  $("score-smart").textContent = fmt(s.avgWait);
+  const saved = f.avgWait > 0 ? Math.round((1 - s.avgWait / f.avgWait) * 100) : 0;
+  $("score-saving").textContent = saved > 0 ? `${saved}%` : "≈ same";
 }
 
 let last = performance.now();
@@ -143,7 +175,7 @@ function frame(now) {
   const dtReal = Math.min(0.1, (now - last) / 1000);
   last = now;
   const speed = Number($("speed").value);
-  acc += dtReal * speed;
+  if (!paused) acc += dtReal * speed;
   const STEP = 0.25;
   while (acc >= STEP) {
     sims.fixed.step(STEP);
@@ -155,13 +187,15 @@ function frame(now) {
     const size = fit(cv);
     drawJunction(cv.getContext("2d"), sims[k], size);
   }
-  if (now - lastStats > 250) {
+  phaseStrip($("phase-fixed"), sims.fixed);
+  phaseStrip($("phase-smart"), sims.smart);
+  if (now - lastStats > 200) {
     lastStats = now;
-    phaseStrip($("phase-fixed"), sims.fixed);
-    phaseStrip($("phase-smart"), sims.smart);
     stats($("stats-fixed"), sims.fixed);
     stats($("stats-smart"), sims.smart);
+    scoreboard();
   }
   requestAnimationFrame(frame);
 }
+window.__sim = { get sims() { return sims; }, pause: (p = true) => { paused = p; } }; // for recording scripts
 requestAnimationFrame(frame);

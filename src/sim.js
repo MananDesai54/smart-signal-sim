@@ -133,12 +133,15 @@ export function createSim(cfg) {
     aiOn: true,
     fallback: false,
     nextId: 1,
+    events: [], // fines shown on screen: { t, move, via: 'fastag' | 'camera' }
     m: {
       served: 0,
       waitSum: 0,
       maxWait: 0,
       jumps: 0,
       stuckJumps: 0,
+      finesFastag: 0,
+      finesCamera: 0,
       boxBlocks: 0,
       blockedTime: 0,
       emptyRedTime: 0, // vehicle-seconds waiting at red while the green road had nobody
@@ -357,6 +360,10 @@ export function createSim(cfg) {
         q.shift();
         state.herdUntil[id] = t + 2;
         if (t > warmup) state.m.jumps++;
+        // the jump is caught at the stop line: cars, buses and trucks by FASTag, bikes by plate camera
+        const via = v.type === "motorbike" ? "camera" : "fastag";
+        state.events.push({ t, move: id, via });
+        if (t > warmup) state.m[via === "fastag" ? "finesFastag" : "finesCamera"]++;
         if (crossMoving && J.moves[id].turn !== "L") {
           // stuck in the middle: nobody moves until it squeezes out
           state.blockedUntil = Math.max(state.blockedUntil, t + v.blockDur);
@@ -381,6 +388,7 @@ export function createSim(cfg) {
     // forget finished crossings
     if (state.transit.length > 400) state.transit.splice(0, state.transit.length - 400);
     state.transit = state.transit.filter((x) => t - x.t0 < 6);
+    if (state.events.length) state.events = state.events.filter((e) => t - e.t < 4);
   }
 
   function record(v) {
@@ -417,6 +425,8 @@ export function createSim(cfg) {
       jumps: m.jumps,
       stuckJumps: m.stuckJumps,
       boxBlocks: m.boxBlocks,
+      finesFastag: m.finesFastag,
+      finesCamera: m.finesCamera,
       blockedMinutes: m.blockedTime / 60,
       emptyRedVehMinutesPerHour: (m.emptyRedTime / 60) * (3600 / measured),
       waiting: moveIds.reduce((a, id) => a + state.queues[id].length, 0),

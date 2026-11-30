@@ -5,43 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Smart Signal Simulator</title>
     <meta name="description" content="Fixed police timer vs a smart signal on the same traffic, at a real Bengaluru junction. Simplified model built from public data." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='5' fill='%23151b23'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23ff4d5e'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffb020'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%233ddc84'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
     <header>
       <h1>Smart Signal Simulator</h1>
-      <p class="sub">Koramangala Water Tank junction, Bengaluru. Same traffic, two signals: the police fixed timer, and a smart signal that sees the traffic.</p>
+      <p class="sub">A real Bengaluru junction, Koramangala Water Tank. The same cars arrive at two copies of it: one runs the police fixed timer, the other a smart signal that sees the traffic.</p>
     </header>
 
-    <section class="controls" id="controls">
-      <div class="presets">
-        <span class="label">Try:</span>
-        <button data-preset="emptyRoad">Empty road</button>
-        <button data-preset="jumpers">Signal jumpers</button>
-        <button data-preset="jammed">Road ahead jammed</button>
+    <section class="scoreboard" aria-live="polite">
+      <div class="score fixed"><span class="k">Fixed timer · average wait</span><span class="v" id="score-fixed">–</span></div>
+      <div class="score smart"><span class="k">Smart signal · average wait</span><span class="v" id="score-smart">–</span></div>
+      <div class="score saving"><span class="k">Time saved</span><span class="v" id="score-saving">–</span></div>
+      <div class="clock">
+        <button id="play" class="icon" aria-label="Pause">❚❚</button>
+        <span><span class="k">Simulated time</span><span class="mono" id="clock">0:00:00</span></span>
       </div>
-      <label>Police timing
-        <select id="slot"></select>
-      </label>
-      <label>Day
-        <select id="day"><option value="weekday">Weekday</option><option value="sunday">Sunday</option></select>
-      </label>
-      <label>Traffic
-        <select id="level"></select>
-      </label>
-      <label>Signal jumpers <output id="jumpOut">0%</output>
-        <input id="jump" type="range" min="0" max="30" step="1" value="0" />
-      </label>
-      <label>Speed
-        <select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option><option value="30">30×</option></select>
-      </label>
-      <button id="restart" class="primary">Restart</button>
     </section>
+
+    <section class="presets" id="presets">
+      <button class="preset" data-preset="emptyRoad">
+        <b>Empty road</b>
+        <span>Only one road has cars. Watch the fixed timer keep it at red anyway.</span>
+      </button>
+      <button class="preset" data-preset="jumpers">
+        <b>Signal jumpers</b>
+        <span>15% of drivers jump red. Jumpers get fined: FASTag for cars, plate camera for bikes.</span>
+      </button>
+      <button class="preset" data-preset="jammed">
+        <b>Road ahead jammed</b>
+        <span>The road north is full. Fixed timer sends cars in and locks the box; smart holds them.</span>
+      </button>
+    </section>
+
+    <details class="settings" id="settings" open>
+      <summary>Settings</summary>
+      <div class="controls">
+        <label>Police timing
+          <select id="slot"></select>
+        </label>
+        <label>Day
+          <select id="day"><option value="weekday">Weekday</option><option value="sunday">Sunday</option></select>
+        </label>
+        <label>Traffic
+          <select id="level"></select>
+        </label>
+        <label>Signal jumpers <output id="jumpOut">0%</output>
+          <input id="jump" type="range" min="0" max="30" step="1" value="0" />
+        </label>
+        <label>Speed
+          <select id="speed"><option value="1">1× real time</option><option value="4" selected>4×</option><option value="12">12×</option><option value="30">30×</option></select>
+        </label>
+        <button id="restart" class="primary">Restart</button>
+      </div>
+    </details>
 
     <main class="panels">
       <section class="panel" id="panel-fixed">
         <h2><span class="dot red"></span>Fixed timer <small>police plan, never changes</small></h2>
-        <div class="canvas-wrap"><canvas id="cv-fixed"></canvas></div>
+        <div class="canvas-wrap"><canvas id="cv-fixed" aria-label="Junction with the fixed police timer"></canvas></div>
         <div class="phase" id="phase-fixed"></div>
         <dl class="stats" id="stats-fixed"></dl>
       </section>
@@ -49,7 +72,7 @@
         <h2><span class="dot green"></span>Smart signal <small>sees the traffic</small>
           <button id="unplug" class="ghost" title="Simulate the AI box failing: the microcontroller falls back to the fixed timer">Unplug AI</button>
         </h2>
-        <div class="canvas-wrap"><canvas id="cv-smart"></canvas></div>
+        <div class="canvas-wrap"><canvas id="cv-smart" aria-label="Junction with the smart signal"></canvas></div>
         <div class="phase" id="phase-smart"></div>
         <dl class="stats" id="stats-smart"></dl>
       </section>
@@ -61,7 +84,8 @@
       <span><i style="background: var(--bus)"></i>Bus</span>
       <span><i style="background: var(--truck)"></i>Truck</span>
       <span><i style="background: var(--red)"></i>Jumped red / stuck</span>
-      <span class="mono">1:12</span><span>= how long the front vehicle has waited at red</span>
+      <span><span class="mono">1:12</span> how long the front vehicle has waited at red</span>
+      <span><span class="pill">P5 · 60s</span> signal phases in police order; green = now</span>
     </section>
 
     <section class="honest">
@@ -70,6 +94,7 @@
         <li><b>Real:</b> phases and time-of-day timings from the Bengaluru Traffic Police timing sheet for this junction (Adugodi traffic police station). The sheet is undated, so this may not be how the junction runs today; Bengaluru has since moved many junctions to adaptive signals.</li>
         <li><b>Real:</b> vehicle mix and the morning traffic level, from Pune Traffic Police CCTV counts (9:00 to 12:00, 11 to 18 January 2023, CC BY 4.0).</li>
         <li><b>Assumed:</b> how much traffic each road gets (in proportion to the green time police gave it), quiet and normal traffic levels, lane capacity, driver patience and how often people jump the signal.</li>
+        <li><b>Idea, not live:</b> fines taken straight from FASTag. Proposed in Delhi (2023) and Hyderabad (2026); not in use. Bikes have no FASTag, so a plate camera catches them here.</li>
         <li><b>Simplified:</b> one lane per turn, no pedestrians on screen, no autos as a separate type. The smart signal here uses simple rules on vehicle counts; in a real one, cameras with AI do the counting.</li>
       </ul>
       <p>Code, data and sources: <a id="repo-link" href="#">GitHub</a> · <a href="SOURCES.md">SOURCES.md</a></p>

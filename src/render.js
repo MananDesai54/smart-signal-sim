@@ -204,10 +204,10 @@ export function drawJunction(ctx, sim, size, opts = {}) {
       }
     }
     if (hidden) {
-      const [x, y] = local(m.side, LANE_X[m.turn], R - 2);
+      const [x, y] = local(m.side, LANE_X[m.turn], R - (m.turn === "S" ? 2 : 4.6));
       ctx.save();
       ctx.fillStyle = COLORS.text;
-      ctx.font = "bold 2.2px system-ui";
+      ctx.font = "bold 1.9px system-ui";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`+${hidden}`, x, y);
@@ -229,6 +229,28 @@ export function drawJunction(ctx, sim, size, opts = {}) {
     const [x, y, a] = along(path, path.len * 0.5);
     drawVehicle(ctx, st.v.type, x, y, a, COLORS.red, "#fff");
   }
+  // fines: a tag rises from the stop line where someone jumped
+  for (const e of state.events) {
+    const m = J.moves[e.move];
+    const age = t - e.t;
+    if (age < 0 || age > 4) continue;
+    const [x, y] = local(m.side, LANE_X[m.turn], H + 2 + age * 1.2);
+    const text = e.via === "fastag" ? "₹ FINE · FASTag" : "₹ FINE · plate camera";
+    ctx.save();
+    ctx.globalAlpha = age < 3 ? 1 : 1 - (age - 3);
+    ctx.font = "bold 2.3px system-ui";
+    const w = ctx.measureText(text).width + 2;
+    ctx.fillStyle = e.via === "fastag" ? "#ff4d5e" : "#ff8a3d";
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - 1.9, w, 3.8, 1.9);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.1);
+    ctx.restore();
+  }
+
   if (state.blockedUntil > t) {
     ctx.fillStyle = "rgba(255,77,94,0.18)";
     ctx.fillRect(-H, -H, 2 * H, 2 * H);
